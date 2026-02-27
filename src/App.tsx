@@ -5,7 +5,7 @@ import ListAccountsPage from "./pages/ListAccountsPage";
 import TransferPage from "./pages/TransferPage";
 import DepositPage from "./pages/DepositPage";
 import WithdrawPage from "./pages/WithdrawPage";
-import "./App.css";
+import "./App.scss";
 
 type View = "create" | "list" | "transfer" | "deposit" | "withdraw";
 
