@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Account } from "../domain/types";
 import type { BankAction } from "../store/bankReducer";
+import * as service from "../domain/accountService";
 
 interface Props {
   dispatch: React.Dispatch<BankAction>;
@@ -24,20 +25,28 @@ export default function TransferPage({ dispatch, accounts }: Props) {
       setError("Please enter a valid positive amount.");
       return;
     }
-    if (from === to) {
-      setError("Source and destination accounts must be different.");
-      return;
-    }
+    if (from === to) { setError("Source and destination accounts must be different."); return; }
 
-    try {
-      dispatch({ type: "TRANSFER", from, to, amount: parsedAmount });
-      setSuccess(`Successfully transferred ${parsedAmount.toFixed(2)} EUR.`);
-      setFrom("");
-      setTo("");
-      setAmount("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Transfer failed.");
-    }
+    const fromResult = service.findAccount(accounts, from);
+    if (!fromResult.ok) { setError(fromResult.error); return; }
+
+    const toResult = service.findAccount(accounts, to);
+    if (!toResult.ok) { setError(toResult.error); return; }
+
+    const withdrawResult = service.withdraw(fromResult.value, parsedAmount);
+    if (!withdrawResult.ok) { setError(withdrawResult.error); return; }
+
+    const depositResult = service.deposit(toResult.value, parsedAmount);
+    if (!depositResult.ok) { setError(depositResult.error); return; }
+
+    dispatch({ type: "TRANSFER", from, to, amount: parsedAmount });
+
+    const interestMessage = depositResult.value.interest > 0
+      ? ` (${depositResult.value.interest.toFixed(2)} EUR interest applied)`
+      : "";
+
+    setSuccess(`Successfully deposited ${parsedAmount.toFixed(2)} EUR.${interestMessage}`);
+    setFrom(""); setTo(""); setAmount("");
   };
 
   return (

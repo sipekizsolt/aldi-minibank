@@ -32,7 +32,7 @@ export default function ListAccountsPage({ accounts }: Props) {
             </div>
             <div className="account-card__footer">
               {acc.type === "savings" && (
-                <span className="account-card__meta">Interest: {acc.interestRate}%</span>
+                <span className="account-card__meta">Interest rate: {acc.interestRate}%</span>
               )}
               {acc.type === "normal" && (
                 <span className="account-card__meta">Overdraft limit: –500 EUR</span>

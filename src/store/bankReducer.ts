@@ -45,45 +45,37 @@ export function bankReducer(
         ],
       };
 
-    case "DEPOSIT":
-      return {
-        accounts: state.accounts.map((acc) =>
-          acc.accountNumber === action.accountNumber
-            ? service.deposit(acc, action.amount)
-            : acc
-        ),
-      };
+    case "DEPOSIT": {
+      const result = state.accounts.map((acc) => {
+        if (acc.accountNumber !== action.accountNumber) return acc;
+        const check = service.deposit(acc, action.amount);
+        return check.ok ? check.value : acc;
+      });
+      return { accounts: result };
+    }
 
-    case "WITHDRAW":
-      return {
-        accounts: state.accounts.map((acc) =>
-          acc.accountNumber === action.accountNumber
-            ? service.withdraw(acc, action.amount)
-            : acc
-        ),
-      };
+    case "WITHDRAW": {
+      const result = state.accounts.map((acc) => {
+        if (acc.accountNumber !== action.accountNumber) return acc;
+        const check = service.withdraw(acc, action.amount);
+        return check.ok ? check.value : acc;
+      });
+      return { accounts: result };
+    }
 
     case "TRANSFER": {
-      const fromAcc = state.accounts.find(
-        (a) => a.accountNumber === action.from
-      );
-      const toAcc = state.accounts.find(
-        (a) => a.accountNumber === action.to
-      );
+      const fromAcc = state.accounts.find(a => a.accountNumber === action.from);
+      const toAcc   = state.accounts.find(a => a.accountNumber === action.to);
+      if (!fromAcc || !toAcc) return state;
 
-      if (!fromAcc || !toAcc) {
-        throw new Error("Account not found");
-      }
-
-      const updatedFrom = service.withdraw(fromAcc, action.amount);
-      const updatedTo = service.deposit(toAcc, action.amount);
+      const withdrawCheck = service.withdraw(fromAcc, action.amount);
+      const depositCheck  = service.deposit(toAcc, action.amount);
+      if (!withdrawCheck.ok || !depositCheck.ok) return state;
 
       return {
         accounts: state.accounts.map((acc) => {
-          if (acc.accountNumber === updatedFrom.accountNumber)
-            return updatedFrom;
-          if (acc.accountNumber === updatedTo.accountNumber)
-            return updatedTo;
+          if (acc.accountNumber === action.from) return withdrawCheck.value;
+          if (acc.accountNumber === action.to)   return depositCheck.value;
           return acc;
         }),
       };

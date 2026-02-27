@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Account } from "../domain/types";
 import type { BankAction } from "../store/bankReducer";
+import * as service from "../domain/accountService";
 
 interface Props {
   dispatch: React.Dispatch<BankAction>;
@@ -24,14 +25,22 @@ export default function DepositPage({ dispatch, accounts }: Props) {
       return;
     }
 
-    try {
-      dispatch({ type: "DEPOSIT", accountNumber, amount: parsedAmount });
-      setSuccess(`Successfully deposited ${parsedAmount.toFixed(2)} EUR.`);
-      setAccountNumber("");
-      setAmount("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Deposit failed.");
-    }
+    const accountResult = service.findAccount(accounts, accountNumber);
+    if (!accountResult.ok) { setError(accountResult.error); return; }
+
+    const result = service.deposit(accountResult.value, parsedAmount);
+    if (!result.ok) { setError(result.error); return; }
+
+    dispatch({ type: "DEPOSIT", accountNumber, amount: parsedAmount });
+
+    const interestMessage = result.value.interest > 0
+      ? ` (${result.value.interest.toFixed(2)} EUR interest applied)`
+      : "";
+
+    setSuccess(`Successfully deposited ${parsedAmount.toFixed(2)} EUR.${interestMessage}`);
+
+    setAccountNumber("");
+    setAmount("");
   };
 
   return (
@@ -50,7 +59,7 @@ export default function DepositPage({ dispatch, accounts }: Props) {
             <option value="">— select account —</option>
             {accounts.map((acc) => (
               <option key={acc.accountNumber} value={acc.accountNumber}>
-                {acc.accountNumber} · {acc.userName}
+                {acc.accountNumber} · {acc.userName} · {acc.type} account
               </option>
             ))}
           </select>

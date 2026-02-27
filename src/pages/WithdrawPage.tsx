@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Account } from "../domain/types";
 import type { BankAction } from "../store/bankReducer";
+import * as service from "../domain/accountService";
 
 interface Props {
   dispatch: React.Dispatch<BankAction>;
@@ -24,14 +25,16 @@ export default function WithdrawPage({ dispatch, accounts }: Props) {
       return;
     }
 
-    try {
-      dispatch({ type: "WITHDRAW", accountNumber, amount: parsedAmount });
-      setSuccess(`Successfully withdrew ${parsedAmount.toFixed(2)} EUR.`);
-      setAccountNumber("");
-      setAmount("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Withdrawal failed.");
-    }
+    const accountResult = service.findAccount(accounts, accountNumber);
+    if (!accountResult.ok) { setError(accountResult.error); return; }
+
+    const result = service.withdraw(accountResult.value, parsedAmount);
+    if (!result.ok) { setError(result.error); return; }
+
+    dispatch({ type: "WITHDRAW", accountNumber, amount: parsedAmount });
+    setSuccess(`Successfully withdrew ${parsedAmount.toFixed(2)} EUR.`);
+    setAccountNumber("");
+    setAmount("");
   };
 
   return (
@@ -50,7 +53,7 @@ export default function WithdrawPage({ dispatch, accounts }: Props) {
             <option value="">— select account —</option>
             {accounts.map((acc) => (
               <option key={acc.accountNumber} value={acc.accountNumber}>
-                {acc.accountNumber} · {acc.userName}
+                {acc.accountNumber} · {acc.userName} · {acc.type} account
               </option>
             ))}
           </select>
