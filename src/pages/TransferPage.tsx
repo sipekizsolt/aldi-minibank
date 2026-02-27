@@ -56,7 +56,7 @@ export default function TransferPage({ dispatch, accounts }: Props) {
             <option value="">— select account —</option>
             {accounts.map((acc) => (
               <option key={acc.accountNumber} value={acc.accountNumber}>
-                {acc.accountNumber} · {acc.userName}
+                {acc.accountNumber} · {acc.userName} · {acc.type} account
               </option>
             ))}
           </select>
@@ -74,7 +74,7 @@ export default function TransferPage({ dispatch, accounts }: Props) {
             <option value="">— select account —</option>
             {accounts.map((acc) => (
               <option key={acc.accountNumber} value={acc.accountNumber}>
-                {acc.accountNumber} · {acc.userName}
+                {acc.accountNumber} · {acc.userName} · {acc.type} account
               </option>
             ))}
           </select>
@@ -86,8 +86,8 @@ export default function TransferPage({ dispatch, accounts }: Props) {
             id="transfer-amount"
             className="form-input"
             type="number"
-            min="0.01"
-            step="0.01"
+            min="1"
+            step="1"
             placeholder="0.00"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}

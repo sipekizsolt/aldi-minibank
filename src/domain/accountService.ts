@@ -35,8 +35,6 @@ export function deposit(account: Account, amount: number): Account {
   let newBalance: number;
 
   if (account.type === "savings") {
-    // TypeScript narrows `account` to SavingsAccount here,
-    // so account.interestRate is fully typed and accessible.
     const interest = amount * (account.interestRate / 100);
     newBalance = account.balance + amount + interest;
   } else {
