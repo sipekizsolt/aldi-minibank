@@ -64,9 +64,8 @@ body {
   }
 
   &__logo {
-    font-size: 1.1rem;
-    color: $accent;
-    line-height: 1;
+    height: 56px;
+    padding: .35rem 0;
   }
 
   &__name {
@@ -77,6 +76,10 @@ body {
     text-transform: lowercase;
     color: #d4cfc4;
   }
+}
+
+.hamburger {
+  display: none;
 }
 
 // ─── Nav ───────────────────────────────────────────────────────────────────────
@@ -371,4 +374,68 @@ body {
 
   .nav__item { padding: 0 .65rem; font-size: .75rem; }
   .main { padding: 2rem 1rem; }
+}
+
+@media (max-width: 500px) {
+  #root {
+    width: 100%;
+  }
+
+  .header {
+    padding: 0 1rem;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 56px;
+
+    &__name { display: none; }
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: .5rem;
+    width: 36px;
+    height: 36px;
+
+    span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: #8fa398;
+      border-radius: 2px;
+      transition: transform .2s, opacity .2s;
+      transform-origin: center;
+    }
+
+    &--open {
+      span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      span:nth-child(2) { opacity: 0; }
+      span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+  }
+
+  .nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding: .5rem 0;
+    border-top: 1px solid rgba(#fff, .08);
+
+    &--open { display: flex; }
+
+    &__item {
+      padding: .75rem 1rem;
+      font-size: .875rem;
+      justify-content: flex-start;
+
+      &--active::after { display: none; }
+      &--active { background: rgba(#fff, .06); }
+    }
+  }
 }

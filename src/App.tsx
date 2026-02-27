@@ -24,20 +24,35 @@ const NAV_ITEMS: { id: View; label: string }[] = [
 export default function App() {
   const [state, dispatch] = useReducer(bankReducer, initialState);
   const [view, setView] = useState<View>("create");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navigateTo = (v: View) => {
+    setView(v);
+    setMenuOpen(false);
+  };
 
   return (
     <div className="app">
       <header className="header">
         <div className="header__brand">
-          <span className="header__logo">◈</span>
+          <img className="header__logo" src="./src/assets/aldi-logo.svg" alt="aldi logo" />
           <span className="header__name">miniBank</span>
         </div>
-        <nav className="nav" aria-label="Main navigation">
+
+        <button
+          className={`hamburger ${menuOpen ? "hamburger--open" : ""}`}
+          onClick={() => setMenuOpen(o => !o)}
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+        >
+          <span /><span /><span />
+        </button>
+        <nav className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label="Main navigation">
           {NAV_ITEMS.map(({ id, label }) => (
             <button
               key={id}
               className={`nav__item ${view === id ? "nav__item--active" : ""}`}
-              onClick={() => setView(id)}
+              onClick={() => navigateTo(id)}
               aria-current={view === id ? "page" : undefined}
             >
               {label}
