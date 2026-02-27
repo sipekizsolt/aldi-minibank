@@ -1,0 +1,374 @@
+/* ─── Design tokens ────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink:        #0f1a14;
+  --ink-mid:    #3a4f40;
+  --ink-light:  #6b8070;
+  --surface:    #f4f1ea;
+  --surface-2:  #ece9e1;
+  --surface-3:  #e0ddd4;
+  --accent:     #1a6640;
+  --accent-dim: #e8f0eb;
+  --danger:     #8b2020;
+  --danger-dim: #f5e8e8;
+  --gold:       #b5862a;
+  --gold-dim:   #faf3e4;
+
+  --radius:     4px;
+  --radius-lg:  8px;
+  --mono:       'IBM Plex Mono', monospace;
+  --sans:       'IBM Plex Sans', sans-serif;
+  --shadow:     0 1px 3px rgba(15,26,20,.10), 0 4px 12px rgba(15,26,20,.06);
+  --shadow-lg:  0 2px 8px rgba(15,26,20,.12), 0 8px 24px rgba(15,26,20,.08);
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  justify-content: center;
+}
+
+/* ─── App shell ─────────────────────────────────────────────────────────────── */
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+/* ─── Header ────────────────────────────────────────────────────────────────── */
+.header {
+  background: var(--ink);
+  color: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 2rem;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--accent);
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-shrink: 0;
+}
+
+.header__logo {
+  font-size: 1.1rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.header__name {
+  font-family: var(--mono);
+  font-size: .9rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: lowercase;
+  color: #d4cfc4;
+}
+
+/* ─── Nav ───────────────────────────────────────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  height: 100%;
+  margin-left: auto;
+}
+
+.nav__item {
+  position: relative;
+  background: none;
+  border: none;
+  color: #8fa398;
+  font-family: var(--sans);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  padding: 0 1.1rem;
+  cursor: pointer;
+  transition: color .15s, background .15s;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  white-space: nowrap;
+}
+
+.nav__item:hover {
+  color: var(--surface);
+  background: rgba(255,255,255,.06);
+}
+
+.nav__item--active {
+  color: var(--surface);
+}
+
+.nav__item--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: .6rem;
+  right: .6rem;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+}
+
+.nav__badge {
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: .65rem;
+  font-weight: 500;
+  padding: 1px 5px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+
+/* ─── Main ──────────────────────────────────────────────────────────────────── */
+.main {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+/* ─── Page ──────────────────────────────────────────────────────────────────── */
+.page {
+  width: 100%;
+  max-width: 640px;
+  animation: pageFade .2s ease;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  margin-bottom: 1.75rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--surface-3);
+}
+
+/* ─── Form ──────────────────────────────────────────────────────────────────── */
+.bank-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.form-label {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+.form-input,
+.form-select {
+  font-family: var(--mono);
+  font-size: .875rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--surface-3);
+  border-radius: var(--radius);
+  padding: .625rem .875rem;
+  transition: border-color .15s, box-shadow .15s;
+  appearance: none;
+  width: 100%;
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b8070' d='M6 8 0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .875rem center;
+  padding-right: 2.25rem;
+  cursor: pointer;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(26,102,64,.12);
+}
+
+.form-hint {
+  font-size: .775rem;
+  color: var(--ink-light);
+  background: var(--surface-2);
+  border-left: 3px solid var(--surface-3);
+  padding: .5rem .75rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  line-height: 1.5;
+}
+
+.form-error {
+  font-size: .825rem;
+  color: var(--danger);
+  background: var(--danger-dim);
+  border: 1px solid rgba(139,32,32,.15);
+  border-radius: var(--radius);
+  padding: .55rem .875rem;
+}
+
+.form-success {
+  font-size: .825rem;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid rgba(26,102,64,.2);
+  border-radius: var(--radius);
+  padding: .55rem .875rem;
+}
+
+.form-submit {
+  font-family: var(--sans);
+  font-size: .825rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  padding: .75rem 1.5rem;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+  align-self: flex-start;
+  margin-top: .25rem;
+}
+
+.form-submit:hover { background: #155535; }
+.form-submit:active { transform: translateY(1px); }
+
+/* ─── Account cards ─────────────────────────────────────────────────────────── */
+.empty-state {
+  font-size: .875rem;
+  color: var(--ink-light);
+  text-align: center;
+  padding: 3rem 1rem;
+  border: 1px dashed var(--surface-3);
+  border-radius: var(--radius-lg);
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.account-card {
+  background: #fff;
+  border: 1px solid var(--surface-3);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow .15s, transform .15s;
+}
+
+.account-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.account-card--normal  { border-top: 3px solid var(--accent); }
+.account-card--savings { border-top: 3px solid var(--gold); }
+
+.account-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .75rem 1rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--surface-3);
+}
+
+.account-card__type {
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+.account-card--savings .account-card__type { color: var(--gold); }
+.account-card--normal  .account-card__type { color: var(--accent); }
+
+.account-card__number {
+  font-family: var(--mono);
+  font-size: .7rem;
+  color: var(--ink-light);
+}
+
+.account-card__body {
+  padding: 1rem 1rem .5rem;
+}
+
+.account-card__name {
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: .5rem;
+}
+
+.account-card__balance {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.account-card__balance--negative { color: var(--danger); }
+
+.account-card__currency {
+  font-size: .75rem;
+  font-weight: 400;
+  color: var(--ink-light);
+}
+
+.account-card__footer {
+  padding: .5rem 1rem .875rem;
+}
+
+.account-card__meta {
+  font-size: .725rem;
+  color: var(--ink-light);
+  font-family: var(--mono);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .header { padding: 0 1rem; gap: 0; }
+  .header__name { display: none; }
+  .nav__item { padding: 0 .65rem; font-size: .75rem; }
+  .main { padding: 2rem 1rem; }
+}
